@@ -13,14 +13,22 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $admin = User::firstOrNew(['email' => 'admin@abrid.test']);
+        $email    = config('admin.email');
+        $password = config('admin.password');
+
+        if (! $email || ! $password) {
+            $this->command->warn('ADMIN_EMAIL and ADMIN_PASSWORD Not found');
+            return;
+        }
+
+        $admin = User::firstOrNew(['email' => $email]);
         $admin->forceFill([
-            'name'     => 'Admin',
-            'phone'    => '0600000000',
-            'password' => 'admin2006',
+            'name'     => config('admin.name'),
+            'password' => $password,
             'role'     => 'admin',
         ])->save();
 
+        
         $user = User::firstOrNew(['email' => 'user@abrid.test']);
         $user->forceFill([
             'name'     => 'Test User',
