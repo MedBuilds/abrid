@@ -28,10 +28,14 @@ class VehicleResource extends JsonResource
         'acceleration_0_100' => $this->acceleration_0_100 !== null ? (float) $this->acceleration_0_100 : null,
         'status'             => $this->status,
         'category'           => new CategoryResource($this->whenLoaded('category')),
+        'main_image' => $this->whenLoaded('images', function () {
+            $main = $this->images->firstWhere('is_primary', true) ?? $this->images->first();
+            return $main ? asset('storage/' . $main->image_path) : null;
+        }),
         'images'             => $this->whenLoaded('images', fn () => $this->images->map(fn ($i) => [
             'id'         => $i->id,
             'url'        => asset('storage/' . $i->image_path),
-            'is_primary' => $i->is_primary,
+            'is_primary' => (bool) $i->is_primary,
         ])),
     ];
     }

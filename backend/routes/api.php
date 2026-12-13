@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\VehicleController;
+use App\Http\Controllers\Api\VehicleImageController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -31,5 +32,9 @@ Route::prefix('v1')->group(function () {
         Route::post('categories', [CategoryController::class, 'store']);
         Route::put('categories/{category}', [CategoryController::class, 'update']);
         Route::delete('categories/{category}', [CategoryController::class, 'destroy']);
+
+        Route::post('vehicles/{vehicle}/images', [VehicleImageController::class, 'store']);
+        Route::patch('vehicle-images/{image}/primary', [VehicleImageController::class, 'setPrimary']);
+        Route::delete('vehicle-images/{image}', [VehicleImageController::class, 'destroy']);
     });
 });
