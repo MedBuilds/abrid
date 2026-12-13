@@ -28,10 +28,12 @@ class VehicleController extends Controller
             ->when($request->seats, fn ($q, $v) => $q->where('seats', '>=', $v))
             ->when($request->transmission, fn ($q, $v) => $q->where('transmission', $v))
             ->when($request->fuel_type, fn ($q, $v) => $q->where('fuel_type', $v))
+            ->when($request->has('is_hero'), fn ($q) => $q->where('is_hero', $request->boolean('is_hero')))
+            ->when($request->has('is_popular'), fn ($q) => $q->where('is_popular', $request->boolean('is_popular')))
             ->latest()
-            ->paginate(12);
+            ->paginate(min((int) $request->input('per_page', 12), 50));
 
-            return VehicleResource::collection($vehicles);
+        return VehicleResource::collection($vehicles);
     }
 
     /**

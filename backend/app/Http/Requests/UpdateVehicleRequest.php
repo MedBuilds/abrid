@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Vehicle;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -13,6 +14,18 @@ class UpdateVehicleRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator) {
+        $current = $this->route('vehicle');
+
+        if ($this->boolean('is_hero')
+                && Vehicle::where('is_hero', true)->where('id', '!=', $current->id)->count() >= 3) {
+                $validator->errors()->add('is_hero', 'Maximum 3 hero vehicles allowed.');
+            }
+        });
     }
 
     /**
@@ -35,6 +48,8 @@ class UpdateVehicleRequest extends FormRequest
             'top_speed_kmh'      => ['nullable', 'integer', 'min:1'],
             'acceleration_0_100' => ['nullable', 'numeric', 'min:0'],
             'status'             => ['sometimes', 'in:available,hidden'],
+            'is_hero'            => ['sometimes', 'boolean'],
+            'is_popular'         => ['sometimes', 'boolean'],
         ];
     }
 }
