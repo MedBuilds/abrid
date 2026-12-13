@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\VehicleController;
 use App\Http\Controllers\Api\VehicleImageController;
 use Illuminate\Http\Request;
@@ -17,10 +18,18 @@ Route::prefix('v1')->group(function () {
     Route::get('vehicles', [VehicleController::class, 'index']);
     Route::get('vehicles/{vehicle}', [VehicleController::class, 'show']);
 
+    Route::get('vehicles/{vehicle}/quote', [ReservationController::class, 'quote']);
+
+
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
+
+        Route::get('reservations', [ReservationController::class, 'index']);
+        Route::post('reservations', [ReservationController::class, 'store']);
+        Route::get('reservations/{reservation}', [ReservationController::class, 'show']);
+        Route::patch('reservations/{reservation}/cancel', [ReservationController::class, 'cancel']);
     });
 
     Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function(){
