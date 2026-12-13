@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Vehicle extends Model
 {
-    protected $fillable = ['category_id', 'name', 'brand', 'model', 'description', 'price_per_day', 'seats', 'transmission', 'fuel_type', 'top_speed_kmh', 'acceleration_0_100', 'status'];
+    protected $fillable = ['category_id', 'name', 'brand', 'model', 'description', 'price_per_day', 'seats', 'transmission', 'fuel_type', 'top_speed_kmh', 'acceleration_0_100', 'status', 'is_hero', 'is_popular'];
 
     public function category()
     {
@@ -26,5 +26,13 @@ class Vehicle extends Model
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'is_hero'    => 'boolean',
+            'is_popular' => 'boolean',
+        ];
     }
 }

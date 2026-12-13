@@ -37,6 +37,8 @@ class VehicleResource extends JsonResource
             'url'        => asset('storage/' . $i->image_path),
             'is_primary' => (bool) $i->is_primary,
         ])),
+        'is_hero'    => (bool) $this->is_hero,
+        'is_popular' => (bool) $this->is_popular,
     ];
     }
 }
