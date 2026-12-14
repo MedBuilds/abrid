@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ReservationController;
 use App\Http\Controllers\Api\VehicleController;
 use App\Http\Controllers\Api\VehicleImageController;
@@ -30,6 +31,9 @@ Route::prefix('v1')->group(function () {
         Route::post('reservations', [ReservationController::class, 'store']);
         Route::get('reservations/{reservation}', [ReservationController::class, 'show']);
         Route::patch('reservations/{reservation}/cancel', [ReservationController::class, 'cancel']);
+
+        Route::post('reservations/{reservation}/pay', [PaymentController::class, 'store'])
+            ->middleware('throttle:10,1');
     });
 
     Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function(){

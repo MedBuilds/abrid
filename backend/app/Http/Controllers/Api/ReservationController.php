@@ -22,7 +22,7 @@ class ReservationController extends Controller
         $this->reservations->expireStale();
 
         $list = $request->user()->reservations()
-            ->with('vehicle.images')
+            ->with('vehicle.images', 'payments')
             ->latest()
             ->paginate(10);
 
@@ -33,7 +33,7 @@ class ReservationController extends Controller
     {
         $reservation = $this->reservations->create($request->user(), $request->validated());
 
-        return (new ReservationResource($reservation->load('vehicle.images')))
+        return (new ReservationResource($reservation->load('vehicle.images', 'payments')))
             ->response()->setStatusCode(201);
     }
 
@@ -42,7 +42,7 @@ class ReservationController extends Controller
         $this->reservations->expireStale();
         $this->ownOrFail($request, $reservation);
 
-        return new ReservationResource($reservation->fresh()->load('vehicle.images'));
+        return new ReservationResource($reservation->fresh()->load('vehicle.images', 'payments'));
     }
 
 
@@ -74,6 +74,6 @@ class ReservationController extends Controller
 
         $reservation = $this->reservations->cancel($reservation);
 
-        return new ReservationResource($reservation->load('vehicle.images'));
+        return new ReservationResource($reservation->load('vehicle.images', 'payments'));
     }
 }
