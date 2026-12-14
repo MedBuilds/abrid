@@ -26,6 +26,7 @@ class ReservationResource extends JsonResource
             'expires_at'    => $this->expires_at?->toIso8601String(),
             'vehicle'       => new VehicleResource($this->whenLoaded('vehicle')),
             'created_at'    => $this->created_at->toIso8601String(),
+            'payments' => PaymentResource::collection($this->whenLoaded('payments')),
     ];
     }
 }
