@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Api\AdminReservationController;
+use App\Http\Controllers\Api\AdminStatsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\PaymentController;
@@ -49,5 +51,9 @@ Route::prefix('v1')->group(function () {
         Route::post('vehicles/{vehicle}/images', [VehicleImageController::class, 'store']);
         Route::patch('vehicle-images/{image}/primary', [VehicleImageController::class, 'setPrimary']);
         Route::delete('vehicle-images/{image}', [VehicleImageController::class, 'destroy']);
+
+        Route::get('reservations', [AdminReservationController::class, 'index']);
+        Route::get('reservations/{reservation}', [AdminReservationController::class, 'show']);
+        Route::get('stats', AdminStatsController::class);
     });
 });
