@@ -60,11 +60,18 @@ class ReservationService
         return $reservation;
     }
 
-    public function expireStale(): void
+    public function expireStale(): int
     {
-        Reservation::where('status', 'pending_payment')
+        return Reservation::where('status', 'pending_payment')
             ->where('expires_at', '<', now())
             ->update(['status' => 'expired']);
+    }
+
+    public function completeFinished(): int
+    {
+        return Reservation::where('status', 'confirmed')
+            ->whereDate('end_date', '<', today())
+            ->update(['status' => 'completed']);
     }
 
 }
