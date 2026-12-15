@@ -16,7 +16,7 @@ class VehicleController extends Controller
      */
     public function index(Request $request)
     {
-        $vehicles = Vehicle::with(['category', 'images'])
+        $vehicles = Vehicle::with(['category', 'images', 'approvedReviews'])
             ->where('status', 'available')
             ->when($request->category, fn ($q, $slug) =>
                 $q->whereHas('category', fn ($c) => $c->where('slug', $slug)))
@@ -54,7 +54,7 @@ class VehicleController extends Controller
     {
         abort_if($vehicle->status !== 'available', 404);
 
-        return new VehicleResource($vehicle->load(['category', 'images']));
+        return new VehicleResource($vehicle->load(['category', 'images', 'approvedReviews']));
     }
 
     /**
@@ -64,7 +64,7 @@ class VehicleController extends Controller
     {
         $vehicle->update($request->validated());
 
-        return new VehicleResource($vehicle->load(['category', 'images']));
+        return new VehicleResource($vehicle->load(['category', 'images', 'approvedReviews']));
     }
 
     /**

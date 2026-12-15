@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\AdminReservationController;
+use App\Http\Controllers\Api\AdminReviewController;
 use App\Http\Controllers\Api\AdminStatsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ReservationController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\VehicleController;
 use App\Http\Controllers\Api\VehicleImageController;
 use Illuminate\Http\Request;
@@ -23,6 +25,8 @@ Route::prefix('v1')->group(function () {
 
     Route::get('vehicles/{vehicle}/quote', [ReservationController::class, 'quote']);
 
+    Route::get('vehicles/{vehicle}/reviews', [ReviewController::class, 'index']);
+
 
 
     Route::middleware('auth:sanctum')->group(function () {
@@ -35,6 +39,9 @@ Route::prefix('v1')->group(function () {
         Route::patch('reservations/{reservation}/cancel', [ReservationController::class, 'cancel']);
 
         Route::post('reservations/{reservation}/pay', [PaymentController::class, 'store'])
+            ->middleware('throttle:10,1');
+
+        Route::post('reservations/{reservation}/review', [ReviewController::class, 'store'])
             ->middleware('throttle:10,1');
     });
 
@@ -55,5 +62,8 @@ Route::prefix('v1')->group(function () {
         Route::get('reservations', [AdminReservationController::class, 'index']);
         Route::get('reservations/{reservation}', [AdminReservationController::class, 'show']);
         Route::get('stats', AdminStatsController::class);
+
+        Route::get('reviews', [AdminReviewController::class, 'index']);
+        Route::patch('reviews/{review}', [AdminReviewController::class, 'update']);
     });
 });
