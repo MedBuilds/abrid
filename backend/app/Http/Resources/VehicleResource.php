@@ -39,6 +39,8 @@ class VehicleResource extends JsonResource
         ])),
         'is_hero'    => (bool) $this->is_hero,
         'is_popular' => (bool) $this->is_popular,
+        'average_rating' => $this->whenLoaded('approvedReviews', fn () => round((float) $this->approvedReviews->avg('rating'), 1)),
+        'reviews_count'  => $this->whenLoaded('approvedReviews', fn () => $this->approvedReviews->count()),
     ];
     }
 }

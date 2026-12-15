@@ -35,4 +35,11 @@ class Vehicle extends Model
             'is_popular' => 'boolean',
         ];
     }
+
+    public function approvedReviews()
+    {
+        return $this->hasMany(Review::class)->where('status', 'approved');
+    }
+
+
 }
