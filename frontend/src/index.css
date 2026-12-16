@@ -1,16 +1,6 @@
 @import "tailwindcss";
 
 :root {
-    --bg: #F4F4F6;          
-    --surface: #FFFFFF;     
-    --text: #0B0B0D;        
-    --muted: #5A5A66;
-    --border: #E2E2E8;      
-    --red: #991B1B;         
-    --red-hover: #DC2626;   
-}
-
-.dark {
     --bg: #0B0B0D;          
     --surface: #141418;     
     --text: #F8F8FA;        
@@ -33,5 +23,4 @@
 #root {
     background-color: var(--bg);
     color: var(--text);
-    height: 4000px;
 }
