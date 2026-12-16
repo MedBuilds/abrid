@@ -1,8 +1,12 @@
-import Hero from "../components/Hero";
+import Hero from "../components/Home/Hero";
+import VehicleSearch from "../components/Home/VehicleSearch";
 
-function Home(){
+function Home() {
     return (
-        <Hero />
+        <>
+            <Hero />
+            <VehicleSearch />
+        </>
     )
 }
 
