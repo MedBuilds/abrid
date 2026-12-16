@@ -8,6 +8,7 @@ use App\Http\Requests\UpdateVehicleRequest;
 use App\Http\Resources\VehicleResource;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class VehicleController extends Controller
 {
@@ -76,8 +77,12 @@ class VehicleController extends Controller
             return response()->json(['message' => 'A vehicle with reservations cannot be deleted. Change her status to hidden instead.'], 409);
         }
 
-        $vehicle->delete();
+        $path = $vehicle->images()->pluck('image_path')->all();
 
+        $vehicle->delete(); 
+
+        Storage::disk('public')->delete($path);
+    
         return response()->json(['message' => 'The vehicle has been deleted']);
     }
 }
