@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 1483.1298 874.66638"
+   width="1483.1298"
+   height="874.66638"
+   version="1.1"
+   id="svg156"
+   sodipodi:docname="gemini-svg.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview158"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false" />
+  <defs
+     id="defs148">
+    <linearGradient
+       id="logoRedGrad"
+       x1="250"
+       y1="620"
+       x2="620"
+       y2="320"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0%"
+         stop-color="#9A141A"
+         id="stop132" />
+      <stop
+         offset="45%"
+         stop-color="#B0151C"
+         id="stop134" />
+      <stop
+         offset="75%"
+         stop-color="#8A0E14"
+         id="stop136" />
+      <stop
+         offset="100%"
+         stop-color="#58060A"
+         id="stop138" />
+    </linearGradient>
+    <linearGradient
+       id="legShadowGrad"
+       x1="480"
+       y1="480"
+       x2="730"
+       y2="635"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(2.7163552,0,0,2.7163552,-616.61254,-877.3827)">
+      <stop
+         offset="0%"
+         stop-color="#8B0F15"
+         id="stop141" />
+      <stop
+         offset="55%"
+         stop-color="#6B090E"
+         id="stop143" />
+      <stop
+         offset="100%"
+         stop-color="#4A0407"
+         id="stop145" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#logoRedGrad"
+       id="linearGradient1377"
+       gradientUnits="userSpaceOnUse"
+       x1="250"
+       y1="620"
+       x2="620"
+       y2="320"
+       gradientTransform="matrix(2.7163552,0,0,2.7163552,-616.61254,-877.3827)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#logoRedGrad"
+       id="linearGradient1379"
+       gradientUnits="userSpaceOnUse"
+       x1="250"
+       y1="620"
+       x2="620"
+       y2="320"
+       gradientTransform="matrix(2.7163552,0,0,2.7163552,-616.61254,-877.3827)" />
+  </defs>
+  <path
+     d="M 296.08266,581.29998 600.31436,51.610748 c 19.0145,-35.31261 48.8944,-51.610759962891 86.9235,-51.610759962891 h 165.6976 c 38.0289,0 67.9088,16.298149962891 89.6397,51.610759962891 L 1110.9892,355.84252 c -76.0579,2.71635 -149.39954,10.86542 -222.74114,21.73084 l -89.6397,-154.83224 c -13.5817,-24.4472 -32.5964,-24.4472 -46.1781,0 l -114.0869,203.72664 c -119.5195,38.02895 -233.6065,89.6397 -342.2607,154.83222 z"
+     fill="url(#logoRedGrad)"
+     id="path150"
+     style="fill:url(#linearGradient1377);stroke-width:2.71635" />
+  <path
+     d="M 643.77606,643.77614 C 798.60836,540.55468 969.73866,464.49671 1151.7345,421.03503 l 266.2029,426.46776 H 1154.4509 L 1043.0803,668.22335 c -13.5817,-19.01449 -32.5962,-27.16354 -57.04344,-27.16354 z"
+     fill="url(#legShadowGrad)"
+     id="path152"
+     style="fill:url(#legShadowGrad);stroke-width:2.71635" />
+  <path
+     d="M -4.0234375e-5,874.66639 C 285.21726,529.68925 850.21906,339.54439 1483.1298,372.14065 964.30596,385.7224 518.82386,567.71821 301.51536,836.63739 c -103.2214,5.4327 -203.7266,16.2981 -301.515400234375,38.029 z"
+     fill="url(#logoRedGrad)"
+     id="path154"
+     style="fill:url(#linearGradient1379);stroke-width:2.71635" />
+</svg>
