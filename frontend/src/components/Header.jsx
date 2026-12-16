@@ -1,13 +1,13 @@
 function Header(){
     return (
-        <header className="sticky top-0 px-6 py-2 border-b border-border flex items-center justify-between">
+        <header className="fixed z-20 w-full bg-surface/30 backdrop-blue-lg top-0 px-6 py-2 border-b border-border/30 flex items-center justify-between">
             <div className="flex gap-2 items-center">
                 <img src="logo.svg" alt="Abrid Logo" className="w-8"/>
                 <p className="text-xl text-semibold tracking-tight">Abrid</p>
             </div>
 
             <nav>
-                <nav className="text-sm text-muted flex gap-6">
+                <nav className="text-sm  flex gap-6">
                     <a href="" className="hover:text-text transition duration-300 hover:scale-103">Home</a>
                     <a href="" className="hover:text-text transition duration-300 hover:scale-103">Popular vehicles</a>
                     <a href="" className="hover:text-text transition duration-300 hover:scale-103">How it works</a>
