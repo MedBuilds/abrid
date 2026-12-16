@@ -105,7 +105,7 @@ const vehicles = [
             "name": "Car",
             "slug": "car"
         },
-        "images": [],
+        "images": ["/vehicles/porsche.jpg"],
         "is_hero": false,
         "is_popular": true
     },
