@@ -1,14 +1,25 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import axios from "axios"
 import { Autoplay } from "swiper/modules";
-import vehicles from "../../data/vehicles";
 import "swiper/css";
 
 function Hero() {
+    const [vehicles, setVehicles] = useState([])
+
+    useEffect(()=>{
+        const getVehicles = async () => {
+            const response = await axios.get('http://127.0.0.1:8000/api/v1/vehicles/')
+            setVehicles(response.data.data)
+        }
+
+        getVehicles()
+    }, [])
+
     const heroVehicles = vehicles.filter((vehicle) => vehicle.is_hero);
     const swiperRef = useRef(null);
     const [activeIndex, setActiveIndex] = useState(null);
-    const activeProduct = vehicles[activeIndex];
+    const activeVehicle = heroVehicles[activeIndex];
 
     return (
         <section className="relative bg-gray-600 overflow-hidden">
@@ -28,7 +39,7 @@ function Hero() {
                 {heroVehicles.map((vehicle) => (
                     <SwiperSlide>
                         <img
-                            src={vehicle.images[0]}
+                            src={vehicle.main_image}
                             alt={`${vehicle} image`}
                             className="h-screen w-screen object-cover"
                         />
@@ -93,17 +104,17 @@ function Hero() {
             <div className="absolute w-screen z-10 text-white bottom-6 left-6 pb-5">
                 <p className="text-sm text-white/80 rounded-lg border border-red/60 w-fit max-w-1/2 px-3 py-1 bg-red/20 mb-5">
                     <span className="text-red">•</span>{" "}
-                    {activeProduct?.description}
+                    {activeVehicle?.description}
                 </p>
-                <p className="text-8xl max-w-3/5 mb-5">{activeProduct?.name}</p>
+                <p className="text-8xl max-w-3/5 mb-5">{activeVehicle?.name}</p>
                 <p className="flex items-center gap-2 text-lg text-white/80 max-w-3/5">
-                    Speed {activeProduct?.top_speed_kmh}{" "}
+                    Speed {activeVehicle?.top_speed_kmh}{" "}
                     <span className="text-muted text-sm">Km/H</span>{" "}
                     <span className="text-red">•</span>{" "}
-                    {activeProduct?.acceleration_0_100}s{" "}
+                    {activeVehicle?.acceleration_0_100}s{" "}
                     <span className="text-muted text-sm">0-100</span>{" "}
                     <span className="text-red text-sm">•</span>{" "}
-                    {activeProduct?.price_per_day} DH{" "}
+                    {activeVehicle?.price_per_day} DH{" "}
                     <span className="text-muted">/ day</span>
                 </p>
                 <div className="flex gap-2 mt-10">

@@ -3,7 +3,7 @@ function VehicleCard({ vehicle }) {
         <a href="" className="group bg-surface border border-border rounded-2xl overflow-hidden flex flex-col justify-between transition hover:border-red/60">
             <div className="relative h-52 overflow-hidden bg-bg">
                 <img
-                    src={vehicle.images[0]}
+                    src={vehicle.main_image}
                     alt={vehicle.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
