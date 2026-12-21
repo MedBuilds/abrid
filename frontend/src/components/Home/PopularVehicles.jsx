@@ -1,7 +1,19 @@
-import vehicles from "../../data/vehicles";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import VehicleCard from "./VehicleCard";
 
 function PopularVehicles() {
+    const [vehicles, setVehicles] = useState([])
+
+    useEffect(()=>{
+        const getVehicles = async () => {
+            const response = await axios.get('http://127.0.0.1:8000/api/v1/vehicles/')
+            setVehicles(response.data.data)
+        }
+
+        getVehicles()
+    }, [])
+
     const popularVehicles = vehicles.filter((vehicle) => vehicle.is_popular).slice(0,3);
 
     return (
