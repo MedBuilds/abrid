@@ -55,7 +55,7 @@ function Hero() {
                     • Find Your Perfect Drive
                 </h1>
                 <p className="text-9xl mb-7">{activeVehicle?.name}</p>
-                <div className="w-1/2 grid grid-cols-2 gap-7">
+                <div className="w-1/3 grid grid-cols-2 gap-7">
                     <div>
                         <p className="text-hero-accent font-semibold text-lg">SPEED</p>
                         <p className="text-hero-text/90 text-2xl">{activeVehicle?.top_speed_kmh} <span className="text-lg text-hero-text/75">KM/H</span></p>
