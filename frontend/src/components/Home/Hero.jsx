@@ -81,7 +81,7 @@ function Hero() {
                     <button className="text-xl px-10 py-3 rounded-xl leading-none border border-accent bg-accent transition duration-300 text-on-accent hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg cursor-pointer">
                         Book Now
                     </button>
-                    <Link to={`vehicles/${activeVehicle?.id}`} className="text-xl px-10 py-3 rounded-xl leading-none border border-muted backdrop-blur-lg transition duration-300 hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg cursor-pointer">
+                    <Link to={`vehicles/${activeVehicle?.id}`} className="text-xl px-10 py-3 rounded-xl leading-none border border-muted backdrop-blur-lg transition duration-300 hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg hover:text-on-accent cursor-pointer">
                         Explore Vehicle
                     </Link>
                 </div>
