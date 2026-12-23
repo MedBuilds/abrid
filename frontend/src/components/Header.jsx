@@ -15,7 +15,7 @@ function Header() {
     }, []);
 
     return (
-        <header className={`${isScrolled ? 'bg-black/80' : 'bg-transparent'} fixed z-20 w-full text-hero-text/80 backdrop-blur-sm top-0 px-6 py-2.5 border-b border-border/30 flex items-center justify-between`}>
+        <header className={`${isScrolled ? 'bg-black/80' : 'bg-transparent'} fixed z-20 w-full text-hero-text/80 backdrop-blur-sm top-0 px-6 py-2.5 border-b border-border/80 flex items-center justify-between`}>
             <nav className="text-sm flex gap-4">
                 <NavLink to="/" className="hover:text-hero-text transition duration-300">Home</NavLink>
                 <NavLink to="/vehicles" className="hover:text-hero-text transition duration-300">Vehicles</NavLink>
