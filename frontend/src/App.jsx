@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom"
+import Intro from "./components/Intro";
 import ScrollToTop from "./components/ScrollToTop";
 import Header from "./components/Header";
 import Home from "./pages/Home";
@@ -8,6 +9,7 @@ import Footer from "./components/Footer";
 function App(){
   return (
     <>
+      <Intro />
       <ScrollToTop />
       <Header />
       <main className="flex-1">
