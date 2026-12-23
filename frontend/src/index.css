@@ -1,26 +1,52 @@
 @import "tailwindcss";
 
 :root {
-    --bg: #0B0B0D;          
-    --surface: #141418;     
-    --text: #F8F8FA;        
-    --muted: #8E8E98;       
-    --border: #26262C;      
-    --red: #991B1B;         
-    --red-hover: #DC2626;   
+    --canvas: #F8F8F9;
+    --surface: #FFFFFF;
+    --subtle: #F0F0F3;
+    --border: #E1E2E8;
+    --text: #0B0C0F;
+    --muted: #666877;
+    --accent: #3D4266;
+    --accent-hover: #373A54;
+    --on-accent: #FFFFFF;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+.dark {
+    --canvas: #0C0D11;
+    --surface: #1D1E22;
+    --subtle: #24252B;
+    --border: #32343D;
+    --text: #FBFBFD;
+    --muted: #A2A4B1;
+    --accent: #D5D8ED;
+    --accent-hover: #B3B7D1;
+    --on-accent: #0C0D11;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --danger: #f87171;
 }
 
 @theme {
-    --color-bg: var(--bg);
+    --color-canvas: var(--canvas);
     --color-surface: var(--surface);
+    --color-subtle: var(--subtle);
+    --color-border: var(--border);
     --color-text: var(--text);
     --color-muted: var(--muted);
-    --color-border: var(--border);
-    --color-red: var(--red);
-    --color-red-hover: var(--red-hover);
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-on-accent: var(--on-accent);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+    --color-danger: var(--danger);
+    --color-hero-text: #F8F8F9;
+    --color-hero-accent: #B3B7D1;
 }
 
 #root {
-    background-color: var(--bg);
+    background-color: var(--canvas);
     color: var(--text);
 }

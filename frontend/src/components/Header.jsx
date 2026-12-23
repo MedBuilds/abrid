@@ -1,24 +1,36 @@
-function Header(){
-    return (
-        <header className="fixed z-20 w-full bg-surface/30 backdrop-blur-xl top-0 px-6 py-2 border-b border-border/30 flex items-center justify-between">
-            <div className="flex gap-2 items-center">
-                <img src="logo.svg" alt="Abrid Logo" className="w-8"/>
-                <p className="text-xl text-semibold tracking-tight">Abrid</p>
-            </div>
+import { useState, useEffect } from "react";
+function Header() {
+    const [isScrolled, setIsScrolled] = useState(false);
 
-            <nav>
-                <nav className="text-sm  flex gap-6">
-                    <a href="" className="hover:text-text transition duration-300 hover:scale-103">Home</a>
-                    <a href="" className="hover:text-text transition duration-300 hover:scale-103">Popular vehicles</a>
-                    <a href="" className="hover:text-text transition duration-300 hover:scale-103">How it works</a>
-                    <a href="" className="hover:text-text transition duration-300 hover:scale-103">Locations</a>
-                    <a href="" className="hover:text-text transition duration-300 hover:scale-103">Contact</a>
-                </nav>
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50);
+        };
+
+        window.addEventListener("scroll", handleScroll);
+
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    return (
+        <header className={`${isScrolled ? 'bg-black/80' : 'bg-transparent'} fixed z-20 w-full text-hero-text/80 backdrop-blur-sm top-0 px-6 py-2.5 border-b border-border/30 flex items-center justify-between`}>
+            <nav className="text-sm flex gap-4">
+                <a href="" className="hover:text-hero-text transition duration-300">Home</a>
+                <a href="" className="hover:text-hero-text transition duration-300">Vehicles</a>
             </nav>
 
-            <button className="px-4 py-2 rounded-xl leading-none border border-red transition duration-300 text-white hover:border-red-hover hover:bg-red-hover hover:scale-98 hover:shadow-lg text-red cursor-pointer">Login</button>
+            <img src="logo.svg" alt="Abrid Logo" className="absolute left-1/2 -translate-x-1/2 w-18" />
+
+            <div className="text-sm flex items-center gap-4">
+                <button className="leading-none transition duration-300 hover:text-hero-text cursor-pointer">
+                    Create Account
+                </button>
+                <button className="px-4 py-2 rounded-xl leading-none border border-accent text-on-accent bg-accent transition duration-300 hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg cursor-pointer">
+                    Sign In
+                </button>
+            </div>
         </header>
-    )
+    );
 }
 
 export default Header;
