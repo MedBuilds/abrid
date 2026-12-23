@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root {
+.light {
     --canvas: #F8F8F9;
     --surface: #FFFFFF;
     --subtle: #F0F0F3;
@@ -14,7 +14,7 @@
     --warning: #f59e0b;
     --danger: #ef4444;
 }
-.dark {
+:root {
     --canvas: #0C0D11;
     --surface: #1D1E22;
     --subtle: #24252B;
@@ -47,6 +47,9 @@
 }
 
 #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     background-color: var(--canvas);
     color: var(--text);
 }

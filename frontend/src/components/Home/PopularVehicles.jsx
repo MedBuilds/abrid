@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import VehicleCard from "./VehicleCard";
 
 function PopularVehicles() {
@@ -34,12 +35,9 @@ function PopularVehicles() {
                         Popular Vehicles
                     </h2>
                 </div>
-                <a
-                    href=""
-                    className="transition duration-300 hover:scale-103 hover:text-accent"
-                >
+                <Link to="/vehicles" className="transition duration-300 hover:scale-103 hover:text-accent">
                     Browse full catalog →
-                </a>
+                </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

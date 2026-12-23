@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Footer() {
     return (
         <footer className="border-t border-border p-6">
@@ -47,30 +49,18 @@ function Footer() {
                 <div>
                     <h3 className="text-lg font-semibold mb-3">Explore</h3>
                     <div className="text-sm flex flex-col gap-2">
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        <Link to="/" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             Home
-                        </a>
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        </Link>
+                        <Link to="/vehicles" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             Our Vehicles
-                        </a>
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        </Link>
+                        <Link to="/" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             About Us
-                        </a>
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        </Link>
+                        <Link to="/"  className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             Contact
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -79,30 +69,18 @@ function Footer() {
                         Customer Support
                     </h3>
                     <div className="text-sm flex flex-col gap-2">
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        <Link to="/" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             FAQs
-                        </a>
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        </Link>
+                        <Link to="/" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             Booking Policy
-                        </a>
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        </Link>
+                        <Link to="/" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             Terms & Conditions
-                        </a>
-                        <a
-                            href="#"
-                            className="text-muted transition duration-300 hover:scale-98 hover:text-text"
-                        >
+                        </Link>
+                        <Link to="/" className="text-muted transition duration-300 hover:scale-98 hover:text-text">
                             Privacy Policy
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -113,31 +91,22 @@ function Footer() {
                         and hit the road with confidence.
                     </p>
 
-                    <a
-                        href="#"
-                        className="text-sm font-semibold inline-block mt-4 px-4 py-2 text-canvas rounded-lg border border-accent bg-accent transition duration-300 hover:bg-accent-hover hover:border-accent-hover hover:scale-98"
-                    >
+                    <Link to="/vehicles" className="text-sm font-semibold inline-block mt-4 px-4 py-2 text-canvas rounded-lg border border-accent bg-accent transition duration-300 hover:bg-accent-hover hover:border-accent-hover hover:scale-98">
                         Explore Vehicles
-                    </a>
+                    </Link>
                 </div>
             </div>
 
             <div className="grid grid-col-1 sm:grid-cols-2 items-center justify-center sm:justify-between gap-3 pt-6 text-sm text-muted">
                 <p>© {new Date().getFullYear()} ABRID. All rights reserved.</p>
                 <div className="text-xs flex justify-end items-center gap-6">
-                    <a
-                        href="#"
-                        className="hover:text-text transition duration-300"
-                    >
+                    <Link to="/" className="hover:text-text transition duration-300">
                         Privacy Policy
-                    </a>
+                    </Link>
 
-                    <a
-                        href="#"
-                        className="hover:text-text transition duration-300"
-                    >
+                    <Link to="/" className="hover:text-text transition duration-300">
                         Terms of Service
-                    </a>
+                    </Link>
                 </div>
             </div>
         </footer>

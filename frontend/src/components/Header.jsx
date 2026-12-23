@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { NavLink } from "react-router-dom";
+
 function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -15,8 +17,8 @@ function Header() {
     return (
         <header className={`${isScrolled ? 'bg-black/80' : 'bg-transparent'} fixed z-20 w-full text-hero-text/80 backdrop-blur-sm top-0 px-6 py-2.5 border-b border-border/30 flex items-center justify-between`}>
             <nav className="text-sm flex gap-4">
-                <a href="" className="hover:text-hero-text transition duration-300">Home</a>
-                <a href="" className="hover:text-hero-text transition duration-300">Vehicles</a>
+                <NavLink to="/" className="hover:text-hero-text transition duration-300">Home</NavLink>
+                <NavLink to="/vehicles" className="hover:text-hero-text transition duration-300">Vehicles</NavLink>
             </nav>
 
             <img src="logo.svg" alt="Abrid Logo" className="absolute left-1/2 -translate-x-1/2 w-18" />
