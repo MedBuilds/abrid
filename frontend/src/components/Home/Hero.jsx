@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 
@@ -80,9 +81,9 @@ function Hero() {
                     <button className="text-xl px-10 py-3 rounded-xl leading-none border border-accent bg-accent transition duration-300 text-on-accent hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg cursor-pointer">
                         Book Now
                     </button>
-                    <button className="text-xl px-10 py-3 rounded-xl leading-none border border-muted backdrop-blur-lg transition duration-300 hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg cursor-pointer">
+                    <Link to={`vehicles/${activeVehicle?.id}`} className="text-xl px-10 py-3 rounded-xl leading-none border border-muted backdrop-blur-lg transition duration-300 hover:border-accent-hover hover:bg-accent-hover hover:scale-98 hover:shadow-lg cursor-pointer">
                         Explore Vehicle
-                    </button>
+                    </Link>
                 </div>
             </div>
             <div className="absolute bottom-6 inset-x-6 z-10 flex justify-between items-end">
