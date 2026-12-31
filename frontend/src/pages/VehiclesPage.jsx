@@ -38,7 +38,7 @@ function VehiclesPage() {
 
     const filteredVehicles = vehicles.filter((vehicle)=>{
         return ((!selectedCategorie || selectedCategorie === vehicle.category.name) && (!selectedFuelType || selectedFuelType === vehicle.fuel_type)) && (vehicle.price_per_day >= minPrice) && (vehicle.price_per_day <= maxPrice)
-    }).slice(0,5)
+    })
 
     return (
         <section className="m-7 mt-20 pb-10 grid grid-cols-14 gap-6">
