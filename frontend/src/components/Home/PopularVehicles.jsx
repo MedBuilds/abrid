@@ -24,7 +24,7 @@ function PopularVehicles() {
     return (
         <section
             id="popular-vehicles"
-            className="w-full py-15 mb-10 px-4 sm:px-8 bg-canvas text-text"
+            className="w-full py-15 px-6 bg-canvas text-text"
         >
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                 <div>
