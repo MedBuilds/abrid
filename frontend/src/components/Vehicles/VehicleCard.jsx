@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function VehicleCard({ vehicle }) {
     return (
-        <Link to={`vehicles/${vehicle.id}`} className="group bg-surface border border-border rounded-2xl overflow-hidden flex flex-col justify-between transition hover:border-accent/60">
+        <Link to={`/vehicles/${vehicle.id}`} className="group bg-surface border border-border rounded-2xl overflow-hidden flex flex-col justify-between transition hover:border-accent/60">
             <div className="relative h-52 overflow-hidden bg-canvas">
                 <img
                     src={vehicle.main_image}
